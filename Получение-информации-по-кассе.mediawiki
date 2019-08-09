@@ -27,7 +27,7 @@ POST 52.38.152.232:8082
 }
 
 Для получения токена и девайсАйди нужно зайти на тестовую офд. Документация как его получить и ссылку на тестовую апи прилагается:
-[https://docs.google.com/document/d/1E9INbxMNUgTsjR1RMxu5cM3Tm2ExQ2YjE-L2_uKP7V8/edit](https://docs.google.com/document/d/1E9INbxMNUgTsjR1RMxu5cM3Tm2ExQ2YjE-L2_uKP7V8/edit)
+[https://docs.google.com/document/d/1E9INbxMNUgTsjR1RMxu5cM3Tm2ExQ2YjE-L2_uKP7V8/edit]
 
 Пример ответа:
 
@@ -285,4 +285,26 @@ POST 52.38.152.232:8082
     },
     "command": "COMMAND_INFO",
     "token": 24844683
+}
+
+
+В случае неправильного токена или айди будет выдаваться соответствующая ошибка.
+
+Пример ответа с ошибкой:
+
+{
+    "result": {
+        "result_text": "Invalid token",
+        "result_code": 2
+    },
+    "service": {
+        "auxiliary": [
+            {
+                "value": "7",
+                "key": "validation_policy"
+            }
+        ]
+    },
+    "command": "COMMAND_INFO",
+    "token": 24844682
 }
