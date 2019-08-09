@@ -1,0 +1,288 @@
+Для получения информации по кассе нужно отправить запрос 
+POST 52.38.152.232:8082
+
+Пример запроса
+
+{  
+   "Command": 5,
+   "DeviceId":3811,
+   "ReqNum":1,
+   "Token":24844683,
+   "Service":{  
+      "RegInfo":{  
+         "Org":{  
+            "Okved":"",
+            "TaxationType":0,
+            "Inn":"160840027676",
+            "Title":"Bill"
+         },
+         "Kkm":{  
+            "SerialNumber":"12345678",
+            "PointOfPaymentNumber":"",
+            "FnsKkmId":"123123123123",
+            "TerminalNumber":""
+         }
+      }
+   }
+}
+
+Для получения токена и девайсАйди нужно зайти на тестовую офд. Документация как его получить и ссылку на тестовую апи прилагается:
+[https://docs.google.com/document/d/1E9INbxMNUgTsjR1RMxu5cM3Tm2ExQ2YjE-L2_uKP7V8/edit](https://docs.google.com/document/d/1E9INbxMNUgTsjR1RMxu5cM3Tm2ExQ2YjE-L2_uKP7V8/edit)
+
+Пример ответа:
+
+{
+    "result": {
+        "result_code": 0
+    },
+    "service": {
+        "reg_info": {
+            "pos": {
+                "address": "АЛМАТЫ, Алматы ул. абая 22/22, 22",
+                "title": "точка 2"
+            },
+            "org": {
+                "address": "АЛМАТЫ, Байдакова 280",
+                "6": [
+                    1
+                ],
+                "inn": "160840027676",
+                "title": "ТОВАРИЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ФИНАНСОВЫЕ ТЕХНОЛОГИИ\""
+            },
+            "kkm": {
+                "5": [
+                    "3810"
+                ],
+                "serial_number": "123456789",
+                "fns_kkm_id": "888999888888"
+            }
+        },
+        "auxiliary": [
+            {
+                "value": "7",
+                "key": "validation_policy"
+            }
+        ],
+        "ticket_ads": [
+            {
+                "text": "Фиск. чек № ${ticket_number}\n    Код ККТ: 888999888888\n    Время: ${client_timestamp}\n    Для проверки чека зайдите на сайт: http://consumer.test-oofd.kz",
+                "info": {
+                    "type": "TICKET_AD_OFD",
+                    "version": 1
+                }
+            }
+        ]
+    },
+    "report": {
+        "zx_report": {
+            "total_result": [
+                {
+                    "count": 6,
+                    "sum": {
+                        "coins": 0,
+                        "bills": 1200
+                    },
+                    "operation": "OPERATION_BUY_RETURN"
+                },
+                {
+                    "count": 2,
+                    "sum": {
+                        "coins": 0,
+                        "bills": 400
+                    },
+                    "operation": "OPERATION_SELL"
+                },
+                {
+                    "count": 2,
+                    "sum": {
+                        "coins": 0,
+                        "bills": 400
+                    },
+                    "operation": "OPERATION_SELL_RETURN"
+                }
+            ],
+            "revenue": {
+                "sum": {
+                    "coins": 0,
+                    "bills": 1200
+                },
+                "is_negative": false
+            },
+            "operations": [
+                {
+                    "count": 6,
+                    "sum": {
+                        "coins": 0,
+                        "bills": 1200
+                    },
+                    "operation": "OPERATION_BUY_RETURN"
+                },
+                {
+                    "count": 2,
+                    "sum": {
+                        "coins": 0,
+                        "bills": 400
+                    },
+                    "operation": "OPERATION_SELL"
+                },
+                {
+                    "count": 2,
+                    "sum": {
+                        "coins": 0,
+                        "bills": 400
+                    },
+                    "operation": "OPERATION_SELL_RETURN"
+                }
+            ],
+            "date_time": {
+                "date": {
+                    "month": 4,
+                    "year": 2019,
+                    "day": 30
+                },
+                "time": {
+                    "hour": 21,
+                    "minute": 51,
+                    "second": 24
+                }
+            },
+            "start_shift_non_nullable_sums": [
+                {
+                    "sum": {
+                        "coins": 0,
+                        "bills": 400
+                    },
+                    "operation": "OPERATION_SELL"
+                },
+                {
+                    "sum": {
+                        "coins": 0,
+                        "bills": 800
+                    },
+                    "operation": "OPERATION_BUY_RETURN"
+                }
+            ],
+            "ticket_operations": [
+                {
+                    "tickets_count": 1,
+                    "tickets_total_count": 2,
+                    "6": [
+                        0
+                    ],
+                    "payments": [
+                        {
+                            "3": [
+                                1
+                            ],
+                            "payment": "PAYMENT_CASH",
+                            "sum": {
+                                "coins": 0,
+                                "bills": 300
+                            }
+                        },
+                        {
+                            "3": [
+                                1
+                            ],
+                            "payment": "PAYMENT_CARD",
+                            "sum": {
+                                "coins": 0,
+                                "bills": 100
+                            }
+                        }
+                    ],
+                    "7": ["\b\u0000\u0010\u0000"],
+                    "8": ["\b\u0000\u0010\u0000"],
+                    "9": ["\b\u0000\u0010\u0000"],
+                    "operation": "OPERATION_SELL_RETURN",
+                    "tickets_sum": {
+                        "coins": 0,
+                        "bills": 400
+                    }
+                }
+            ],
+            "non_nullable_sums": [
+                {
+                    "sum": {
+                        "coins": 0,
+                        "bills": 800
+                    },
+                    "operation": "OPERATION_SELL"
+                },
+                {
+                    "sum": {
+                        "coins": 0,
+                        "bills": 2000
+                    },
+                    "operation": "OPERATION_BUY_RETURN"
+                },
+                {
+                    "sum": {
+                        "coins": 0,
+                        "bills": 400
+                    },
+                    "operation": "OPERATION_SELL_RETURN"
+                }
+            ],
+            "money_placements": [
+                {
+                    "operations_count": 3,
+                    "operations_total_count": 3,
+                    "operation": "MONEY_PLACEMENT_DEPOSIT",
+                    "operations_sum": {
+                        "coins": 0,
+                        "bills": 15
+                    }
+                },
+                {
+                    "operations_count": 1,
+                    "operations_total_count": 1,
+                    "operation": "MONEY_PLACEMENT_WITHDRAWAL",
+                    "operations_sum": {
+                        "coins": 0,
+                        "bills": 5
+                    }
+                }
+            ],
+            "cash_sum": {
+                "coins": 0,
+                "bills": 1810
+            },
+            "shift_number": 2,
+            "sections": [
+                {
+                    "operations": [
+                        {
+                            "count": 2,
+                            "sum": {
+                                "coins": 0,
+                                "bills": 400
+                            },
+                            "operation": "OPERATION_SELL_RETURN"
+                        },
+                        {
+                            "count": 2,
+                            "sum": {
+                                "coins": 0,
+                                "bills": 400
+                            },
+                            "operation": "OPERATION_SELL"
+                        },
+                        {
+                            "count": 6,
+                            "sum": {
+                                "coins": 0,
+                                "bills": 1200
+                            },
+                            "operation": "OPERATION_BUY_RETURN"
+                        }
+                    ],
+                    "section_code": "1"
+                }
+            ]
+        },
+        "report": "REPORT_X"
+    },
+    "command": "COMMAND_INFO",
+    "token": 24844683
+}
