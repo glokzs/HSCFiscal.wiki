@@ -305,3 +305,7 @@ POST 52.38.152.232:8082
     "token": 24844682
 }
 
+Данные запроса
+
+Входными параметрами запроса на получение информации о кассе являются параметры из таблицы.
+Таблица https://docs.google.com/spreadsheets/d/1qEj6adBZb4J7siaORnLZ8lYa87HId75x9LwcaFsZ2lU/edit#gid=0
