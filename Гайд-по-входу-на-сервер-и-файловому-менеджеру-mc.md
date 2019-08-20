@@ -19,3 +19,5 @@
 
 Шпаргалка по mc
 https://prosto-tak.ru/shpargalka-po-mc-midnight-commander/
+
+**_Да прибудет с вами сила_**
